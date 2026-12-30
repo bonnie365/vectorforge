@@ -24,7 +24,7 @@ Build a custom vector search engine from scratch in Python + NumPy (without FAIS
 ### Phase 1: Core Math & Exact Search (FR1, FR2, FR3, FR5, FR6)
 - [x] Set up repo, Python `venv`, and install `numpy` & `pytest`
 - [x] Implement `dot_product`, `euclidean_distance`, and `cosine_similarity` in `vectorforge/metrics.py`
-- [ ] Implement `FlatIndex` (single insert, bulk insert, Top-K brute-force search) in `vectorforge/flat_index.py`
+- [x] Implement `FlatIndex` (single insert, bulk insert, Top-K brute-force search) in `vectorforge/flat_index.py`
 - [ ] Write unit tests in `tests/test_engine.py` and verify with `pytest`
 
 ### Phase 2: Approximate Nearest Neighbor Engine (FR4 — 30% of grade)
