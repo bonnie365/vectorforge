@@ -27,7 +27,7 @@ Build a custom vector search engine from scratch in Python + NumPy (without FAIS
 - [x] Implement `FlatIndex` (single insert, bulk insert, Top-K brute-force search) in `vectorforge/flat_index.py`
 - [ ] Write unit tests in `tests/test_engine.py` and verify with `pytest`
 
-### Phase 2: Approximate Nearest Neighbor Engine (FR4 — 30% of grade)
+### Phase 2: Approximate Nearest Neighbor Engine (FR4 )
 - [ ] Implement custom K-Means clustering from scratch in NumPy
 - [ ] Build `IVFIndex` (train centroids, assign vectors to buckets, search `nprobe` closest buckets) in `vectorforge/ivf_index.py`
 - [ ] Verify `IVFIndex` recall against `FlatIndex` on synthetic vectors
@@ -36,7 +36,7 @@ Build a custom vector search engine from scratch in Python + NumPy (without FAIS
 - [ ] Add `save()` and `load()` disk serialization (`np.savez` + `json`) in `vectorforge/storage.py`
 - [ ] Build terminal interface in `cli.py` (`insert`, `search`, `stats`)
 
-### Phase 4: Benchmarking & Plots (FR9 — 20% of grade)
+### Phase 4: Benchmarking & Plots (FR9)
 - [ ] Benchmark `FlatIndex` vs. `IVFIndex` on **1,000**, **10,000**, and **100,000** vectors (dim >= 128)
 - [ ] Measure `Recall@K`, `Query Latency`, `Index Build Time`, `Memory Usage`, and `Speedup`
 - [ ] Generate and save trade-off plots (`nprobe` vs. Recall & Latency) in `benchmarks/plots/`
