@@ -1,6 +1,8 @@
 # VectorForge Project Roadmap (Deadline: Jan 20, 2026)
 > **Note:** This is a living development plan and checklist. Architecture details, algorithms, and tasks may evolve as implementation and benchmarking progress.
 
+> **Code Documentation Note:** Inline comments across the codebase and test suite are written intentionally for future reference, readability, and clear explanation of edge-case handling.
+
 ## Project Goal
 Build a custom vector search engine from scratch in Python + NumPy (without FAISS, ChromaDB, hnswlib, etc.) that supports exact and approximate nearest-neighbor search, disk persistence, benchmarking up to 100k vectors, and a semantic search demo app.
 
@@ -25,7 +27,7 @@ Build a custom vector search engine from scratch in Python + NumPy (without FAIS
 - [x] Set up repo, Python `venv`, and install `numpy` & `pytest`
 - [x] Implement `dot_product`, `euclidean_distance`, and `cosine_similarity` in `vectorforge/metrics.py`
 - [x] Implement `FlatIndex` (single insert, bulk insert, Top-K brute-force search) in `vectorforge/flat_index.py`
-- [ ] Write unit tests in `tests/test_engine.py` and verify with `pytest`
+- [x] Write unit tests in `tests/test_engine.py` and verify with `pytest`
 
 ### Phase 2: Approximate Nearest Neighbor Engine (FR4 )
 - [ ] Implement custom K-Means clustering from scratch in NumPy

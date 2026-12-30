@@ -11,7 +11,7 @@ class FlatIndex :
             raise ValueError("Unsupported metric")
     def insert(self,vector,vec_id) :
         arr = np.asarray(vector,dtype = np.float32)
-        if(len(arr) != self.dim) :
+        if(arr.shape != (self.dim,)) :
             raise ValueError(" Vector dimension does not match index dimension")
         if(vec_id in self.ids) :
             raise ValueError(" Vector ID already exists in index")
@@ -25,8 +25,14 @@ class FlatIndex :
             self.insert(vec,vec_id)
 
     def search(self,query_vector,k) :
+        # Reject invalid top-k requests (k must be at least 1)
+        if(k <= 0) :
+            raise ValueError("k must be a positive integer")
+        # Convert input list/array into a contiguous 32-bit float NumPy array
         q = np.asarray(query_vector,dtype = np.float32)
-        if(len(q) != self.dim) :
+        
+        # Verify query is a 1D vector of exact length self.dim (catches wrong lengths AND 2D matrices)
+        if q.shape != (self.dim,):
             raise ValueError(" Query vector dimension does not match index dimension")
         results = []
         for vec,vec_id in zip(self.vectors,self.ids) :
